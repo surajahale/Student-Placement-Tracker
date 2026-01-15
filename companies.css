@@ -1,0 +1,131 @@
+/* GLOBAL */
+body {
+  margin:0;
+  font-family:'Roboto', sans-serif;
+  background:#f4f6fb;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 30px;
+  background: linear-gradient(135deg,#1d2671,#c33764);
+  color:white;
+  font-size:22px;
+  font-weight:bold;
+  z-index:1000;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+.navbar .logo span { color:#ffd166; }
+
+.nav-links {
+  display:flex;
+  list-style:none;
+  gap:25px;
+}
+
+.nav-links a {
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.nav-links a.active { color:#ffd166; }
+
+.hamburger {
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* HAMBURGER MENU RESPONSIVE */
+@media(max-width:768px){
+  .nav-links {
+    position:absolute;
+    top:60px;
+    right:0;
+    background:#1d2671;
+    flex-direction:column;
+    width:200px;
+    display:none;
+    padding:15px;
+    border-radius:0 0 10px 10px;
+  }
+  .nav-links.show { display:flex; }
+  .hamburger { display:block; }
+}
+
+/* COMPANIES GRID */
+#companies {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* CARD */
+.card {
+  background:white;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 16px 35px rgba(0,0,0,0.18);
+}
+
+.card img {
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:12px;
+}
+
+.card h3 {
+  color:#1d2671;
+  margin:10px 0;
+  font-size:18px;
+}
+
+.card p {
+  font-size:14px;
+  margin:4px 0;
+}
+
+/* BADGES FOR INDUSTRY */
+.industry-badge {
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 10px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:bold;
+  color:white;
+  background:#6c63ff; /* default color */
+}
+
+/* Example: change color for Product based */
+.industry-badge.product { background:#ff6f61; }
+.industry-badge.IT { background:#6c63ff; }
+
+/* FADE ANIMATION */
+.fade {
+  animation: fadeUp 0.7s ease forwards;
+}
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
